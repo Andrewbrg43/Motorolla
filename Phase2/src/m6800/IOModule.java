@@ -58,7 +58,7 @@ public class IOModule {
         Main.memory.write(0x8002, 0x9000);
         Main.memory.write(0x8003, 0x3b);
         Main.cpu.requestIRQ();
-        Main.cpu.halted = true;
+        Main.cpu.set
     }
 
 

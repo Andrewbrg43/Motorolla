@@ -754,7 +754,7 @@ public class CPU {
 
     //true if stopped
     public boolean isHalted() { return halted; }
-    private void setHalted(){
+    public void setHalted(){
         halted = true;
     }
 
