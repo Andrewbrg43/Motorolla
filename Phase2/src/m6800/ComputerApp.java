@@ -131,6 +131,11 @@ public class ComputerApp {
             status("Built in monitor ROM restored and the CPU reset.");
         });
         loading.add(restoreRom);
+        JButton peripheral = new JButton("Plug in Peripheral");
+        peripheral.addActionListener(e -> {
+            IOModule mod = new IOModule();
+
+        });
 
         //running
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 3));
