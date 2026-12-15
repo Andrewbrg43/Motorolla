@@ -136,6 +136,7 @@ public class ComputerApp {
             IOModule mod = new IOModule();
 
         });
+        loading.add(peripheral);
 
         //running
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 3));
