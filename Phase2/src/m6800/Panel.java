@@ -41,7 +41,7 @@ public class Panel extends JPanel{
     public void setColor(Color c){
         this.setColor(c);
     }
-    private void addButton(){
+    public void addButton(){
         JButton b = new JButton(s);
         b.setBounds(25, 300, 100, 50);
         b.setVisible(true);
