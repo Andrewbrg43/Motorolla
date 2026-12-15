@@ -754,6 +754,9 @@ public class CPU {
 
     //true if stopped
     public boolean isHalted() { return halted; }
+    private void setHalted(){
+        halted = true;
+    }
 
     //saying why it stopped
     public String getHaltReason() { return haltReason; }

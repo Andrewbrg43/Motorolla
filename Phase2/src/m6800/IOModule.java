@@ -51,12 +51,14 @@ public class IOModule {
     }
 
     private boolean connect(){
-        boolean state = false;
 
-
-
-
-        return state;
+        //Main.cpu.executeMisc(0x07);
+        Main.memory.write(0x8000, 0x07);
+        Main.memory.write(0x8001, 0x97);
+        Main.memory.write(0x8002, 0x9000);
+        Main.memory.write(0x8003, 0x3b);
+        Main.cpu.requestIRQ();
+        Main.cpu.halted = true;
     }
 
 
