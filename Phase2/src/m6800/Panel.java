@@ -8,6 +8,7 @@ public class Panel extends JPanel{
     JButton b;
     JLabel jl;
     String s = "!bit";
+
     public Panel(int x, int y, int w, int h, Color c, Color led, String label){
         this.setLayout(null);
         this.setBackground(c);
