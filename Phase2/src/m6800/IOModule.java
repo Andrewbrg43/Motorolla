@@ -25,22 +25,22 @@ public class IOModule {
                 });
         f.add(plugin).setBounds(50,450,150,50);
 
-        Panel c = new Panel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
+        cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
         f.add(c);
 
-        Panel i = new Panel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
+        cPanel i = new cPanel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
         f.add(i);
 
-        Panel n = new Panel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
+        cPanel n = new cPanel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
         f.add(n);
 
-        Panel z = new Panel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
+        cPanel z = new cPanel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
         f.add(z);
 
-        Panel v = new Panel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
+        cPanel v = new cPanel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
         f.add(v);
 
-        Panel h = new Panel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
+        cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
         f.add(h);
     }
 

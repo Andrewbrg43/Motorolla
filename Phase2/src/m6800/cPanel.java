@@ -1,17 +1,16 @@
 package m6800;
 
 import javax.swing.*;
-import java.io.*;
 import java.awt.*;
-public class Panel extends JPanel{
+public class cPanel extends JPanel{
     Color l;
     JButton b;
     JLabel jl;
     String s = "!bit";
 
-    public Panel(){}
+    //public cPanel(){}
 
-    public Panel(int x, int y, int w, int h, Color c, Color led, String label){
+    public cPanel(int x, int y, int w, int h, Color c, Color led, String label){
         this.setLayout(null);
         this.setBackground(c);
         this.setBounds(x, y, w, h);
