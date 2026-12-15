@@ -6,6 +6,12 @@ import java.awt.Panel;
 
 
 public class IOModule {
+    boolean halfcarry = false;
+    boolean interruptmask = false;
+    boolean negative = false;
+    boolean zero = false;
+    boolean overflow = false;
+    boolean carryfull = false;
 
     public IOModule(){
         JFrame f = new JFrame("Peripheral Board");
@@ -42,6 +48,15 @@ public class IOModule {
 
         cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
         f.add(h);
+    }
+
+    private boolean connect(){
+        boolean state = false;
+        CPU.
+
+
+
+        return state;
     }
 
 

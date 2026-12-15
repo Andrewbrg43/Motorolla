@@ -14,8 +14,8 @@ public class Main {
     //stopping it if it gets in a loop so it doesn't heat my PC up again
     private static final int MAX_RUN_STEPS = 1000000;
 
-    private static Memory memory;
-    private static CPU cpu;
+    public static Memory memory;
+    public static CPU cpu;
 
     public static void main(String[] args) {
         memory = new Memory();
