@@ -63,8 +63,8 @@ public class Main {
     private static boolean runCommand(String command, String rest) {
         switch (command) {
             case "gui":
-                Computer c = new Computer();
-                //break;
+                System.out.println("Booting up GUI");
+                break;
             case "help":
             case "h":
                 printHelp();
