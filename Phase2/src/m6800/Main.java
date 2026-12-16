@@ -62,6 +62,9 @@ public class Main {
     //does a command, returns false if user quits, true otherwise
     private static boolean runCommand(String command, String rest) {
         switch (command) {
+            case "gui":
+                Computer c = new Computer();
+                break;
             case "help":
             case "h":
                 printHelp();

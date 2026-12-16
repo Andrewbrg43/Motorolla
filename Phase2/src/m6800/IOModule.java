@@ -35,7 +35,7 @@ public class IOModule {
 
         JButton plugin = new JButton("Connect");
         plugin.addActionListener(e ->{
-            f.dispose();
+            connect();
         });
         f.add(plugin).setBounds(50,450,150,50);
 
