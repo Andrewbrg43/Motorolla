@@ -4,8 +4,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.Panel;
 
+import static m6800.Main.memory;
+
 
 public class IOModule {
+
     boolean halfcarry = false;
     boolean interruptmask = false;
     boolean negative = false;
@@ -61,11 +64,10 @@ public class IOModule {
     private boolean connect(){
 
         //Main.cpu.executeMisc(0x07);
-        //computer.memory.write(0x8000, 0x07); //TPA
-
-        Main.memory.write(0x8001, 0x97); //STAA
-        Main.memory.write(0x8002, 0x9000); // output address for CPU write address
-        Main.memory.write(0x8003, 0x3b); //RTI
+        CPU.memory.write(0x8000, 0x07); //TPA
+        memory.write(0x8001, 0x97); //STAA
+        memory.write(0x8002, 0x9000); // output address for CPU write address
+        memory.write(0x8003, 0x3b); //RTI
         Main.cpu.requestIRQ();
         Main.cpu.setHalted();
         return false;
@@ -73,7 +75,7 @@ public class IOModule {
 
     private void readCCR(){
         int memReg = 0;
-        memReg = Main.memory.read(0x9000);
+        memReg = memory.read(0x9000);
         for (int i=0; i<8; i++){ //sets the register value in hex to a boolean[8] array
             bits[i] = ((memReg >>> i) & 1) == 1;
         }
