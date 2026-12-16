@@ -132,6 +132,7 @@ public class CPU {
         waiting = false;
         flagI = true;
         pc = memory.read16(vector);
+        System.out.println(pc);
     }
 
     //pushes pc, x, a, b, ccr 7 bytes. order matters
