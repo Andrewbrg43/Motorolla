@@ -157,7 +157,7 @@ public class CPU {
     private int fetch16() {
         int high = fetch8();
         int low = fetch8();
-        return ((high << 8) & low);
+        return (high << 8) | low;
     }
 
     //pushes byte, store at sp, lower sp
@@ -182,7 +182,7 @@ public class CPU {
     private int pull16() {
         int high = pull8();
         int low = pull8();
-        return ((high << 8) & low);
+        return (high << 8) | low;
     }
 
     //if 8 bit use these flags
