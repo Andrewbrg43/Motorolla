@@ -55,22 +55,17 @@ public class IOModule {
         f.add(invert);
 
 
-        //cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
+
         f.add(c);
 
-        //cPanel i = new cPanel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
         f.add(i);
 
-        //cPanel n = new cPanel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
         f.add(n);
 
-        //cPanel z = new cPanel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
         f.add(z);
 
-        //cPanel v = new cPanel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
         f.add(v);
 
-        //cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
         f.add(h);
     }
 
@@ -88,7 +83,6 @@ public class IOModule {
 
         Computer.cpu.requestIRQ();
         Computer.cpu.checkInterrupts();
-        //Computer.cpu.step();
         readCCR();
         setLEDs();
 
@@ -102,6 +96,7 @@ public class IOModule {
             bits[i] = ((memReg >>> i) & 1) == 1; //every bit should be represented as binary
         }
     }
+    //Reads the bool[] and sends to write the led color state
     private void setLEDs(){
         for (int k=0; k<8; k++){
             switch (k){
@@ -132,6 +127,7 @@ public class IOModule {
         }
 
      */
+    //More elegant way of inverting the lights, just reads the state and writes the !state
     private void invert(){
         for (int k=0; k<6; k++){
             switch (k){
