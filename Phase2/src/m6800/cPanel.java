@@ -44,6 +44,10 @@ public class cPanel extends JPanel{
         JButton b = new JButton(s);
         b.setBounds(25, 300, 100, 50);
         b.setVisible(true);
+
+        b.addActionListener(e->{
+
+        });
         this.add(b);
     }
 

@@ -73,7 +73,6 @@ public class IOModule {
         Computer.cpu.requestIRQ();
         Computer.cpu.checkInterrupts();
         Computer.cpu.step();
-
         readCCR();
         setLEDs();
         //Computer.cpu.setHalted();
@@ -105,6 +104,9 @@ public class IOModule {
         } else {
             p.l = Color.BLACK;
         }
+
+    }
+    private void inverter(cPanel p){
 
     }
 
