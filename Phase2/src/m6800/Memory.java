@@ -33,10 +33,10 @@ public class Memory {
         mapRam(0x0000, DEFAULT_RAM_END);
         write(0xFFF8, 0x80, true); // writes the MSB of the jmp address
         write(0xFFF9, 0x00, true); // LSB
-        write(0xFFFA, 0x01, true); //
-        write(0xFFFB, 0x00, true); //
-        write(0xFFFC, 0x01, true); // writes the LSB of the IRQ interrupt: JMP
-        write(0xFFFD, 0x00, true); // writes the address of the SWI interrupt JMP to 0x8000
+        write(0xFFFA, 0xF1, true); // SWI MSB
+        write(0xFFFB, 0x00, true); // SWI LSB
+        write(0xFFFC, 0x01, true); // NMI
+        write(0xFFFD, 0x00, true); // NMI
         write(0xFFFE, 0x00, true); // writes the LSB of the Reset interrupt: JMP
         write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
     }
