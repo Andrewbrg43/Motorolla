@@ -69,12 +69,14 @@ public class IOModule {
         CPU.memory.write(0x8002, 0x90, true); // output address for cpu write address MSB
         CPU.memory.write(0x8003, 0x00, true); // output address for CPU write address LSB
         CPU.memory.write(0x8004, 0x3b, true); //RTI
+
         Computer.cpu.requestIRQ();
         Computer.cpu.checkInterrupts();
+        Computer.cpu.step();
 
         readCCR();
         setLEDs();
-        Computer.cpu.setHalted();
+        //Computer.cpu.setHalted();
 
     }
 

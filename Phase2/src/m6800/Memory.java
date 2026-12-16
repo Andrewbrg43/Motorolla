@@ -32,6 +32,7 @@ public class Memory {
     //creates memory with default map
     public Memory() {
         mapRam(0x0000, DEFAULT_RAM_END);
+        /*
         write(0xFFF8, 0x80, true); // writes the MSB of the jmp address
         write(0xFFF9, 0x00, true); // LSB
         write(0xFFFA, 0xF1, true); // SWI MSB
@@ -40,6 +41,8 @@ public class Memory {
         write(0xFFFD, 0x00, true); // NMI
         write(0xFFFE, 0xF1, true); // writes the LSB of the Reset interrupt: JMP
         write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
+
+       */
 
     }
 
@@ -86,7 +89,7 @@ public class Memory {
         address = address & 0xFFFF;
         value = value & 0xFF;
         data[address] = value;
-        keyVal = data[0xFFF8];
+        keyVal = this.data[0xFFF8];
     }
     public void write(int address, int value, boolean t){
         address = address & 0xFFFF;
