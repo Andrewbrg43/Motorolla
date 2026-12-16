@@ -64,7 +64,7 @@ public class IOModule {
     private boolean connect(){
 
         //Main.cpu.executeMisc(0x07);
-        CPU.memory.write(0x8000, 0x07); //TPA
+        memory.write(0x8000, 0x07); //TPA
         memory.write(0x8001, 0x97); //STAA
         memory.write(0x8002, 0x9000); // output address for CPU write address
         memory.write(0x8003, 0x3b); //RTI
