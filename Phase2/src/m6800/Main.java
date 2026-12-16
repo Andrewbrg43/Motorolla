@@ -293,6 +293,10 @@ public class Main {
             System.out.println(String.format("Wrote $%02X to $%04X.", value & 0xFF, address));
         }
     }
+    private static void doComputer(){
+        ComputerApp c = new ComputerApp();
+    }
+
 
 
 

@@ -32,7 +32,7 @@ public class ComputerApp {
     private static final int DEFAULT_SPEED_K = 200;
     private static final int MAX_PER_TICK = 100000;
 
-    private final Computer computer = new Computer();
+    public final Computer computer = new Computer();
 
     private DisplayPanel displayPanel;
     private JTextArea terminalArea;
