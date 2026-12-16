@@ -110,7 +110,7 @@ public class CPU {
     }
 
     //looks for interrupt and starts it if allowed, follows rules for nmi and irq, returns true if interrupt was don
-    private boolean checkInterrupts() {
+    public boolean checkInterrupts() {
         if (nmiPending) {
             nmiPending = false;
             takeInterrupt(VECTOR_NMI);

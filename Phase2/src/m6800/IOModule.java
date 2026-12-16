@@ -65,13 +65,15 @@ public class IOModule {
 
         //Main.cpu.executeMisc(0x07);
         CPU.memory.write(0x8000, 0x07); //TPA
-        Computer.memory.write(0x8001, 0x97); //STAA
-        Computer.memory.write(0x8002, 0x9000); // output address for CPU write address
-        Computer.memory.write(0x8003, 0x3b); //RTI
+        CPU.memory.write(0x8001, 0x97); //STAA
+        CPU.memory.write(0x8002, 0x9000); // output address for CPU write address
+        CPU.memory.write(0x8003, 0x3b); //RTI
         Computer.cpu.requestIRQ();
-        Computer.cpu.setHalted();
+
         readCCR();
         setLEDs();
+        Computer.cpu.setHalted();
+
     }
 
     private void readCCR(){
