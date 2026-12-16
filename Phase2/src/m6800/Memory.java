@@ -5,6 +5,7 @@ public class Memory {
 
     //total number of addresses
     public static final int SIZE = 0x10000;
+    int keyVal = 0;
 
 
     //dummy value to return
@@ -39,6 +40,7 @@ public class Memory {
         write(0xFFFD, 0x00, true); // NMI
         write(0xFFFE, 0xF1, true); // writes the LSB of the Reset interrupt: JMP
         write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
+
     }
 
     //reads one byte
@@ -64,6 +66,7 @@ public class Memory {
 
 
     //writes one byte
+    /*
     public void write(int address, int value) {
         address = address & 0xFFFF;
         value = value & 0xFF;
@@ -77,6 +80,13 @@ public class Memory {
             default:
                 break;
         }
+    }
+     */
+    public void write(int address, int value) {
+        address = address & 0xFFFF;
+        value = value & 0xFF;
+        data[address] = value;
+        keyVal = data[0xFFF8];
     }
     public void write(int address, int value, boolean t){
         address = address & 0xFFFF;
