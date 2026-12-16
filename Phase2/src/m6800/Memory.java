@@ -31,14 +31,14 @@ public class Memory {
     //creates memory with default map
     public Memory() {
         mapRam(0x0000, DEFAULT_RAM_END);
-        write(0xFFF8, 0x7E, true); // writes the LSB of the IRQ interrupt: JMP
-        write(0xFFF9, 0x8000, true); // writes the address of the SWI interrupt JMP to 0x8000
-        write(0xFFFA, 0x7E); // writes the LSB of the SWI interrupt: JMP
-        write(0xFFFB, 0x0100); // writes the address of the SWI interrupt JMP to 0x0100
-        write(0xFFFC, 0x7E); // writes the LSB of the IRQ interrupt: JMP
-        write(0xFFFD, 0x0100); // writes the address of the SWI interrupt JMP to 0x8000
-        write(0xFFFE, 0x7E); // writes the LSB of the Reset interrupt: JMP
-        write(0xFFFF, 0x0000); // writes the address of the SWI interrupt JMP to 0x0000
+        write(0xFFF8, 0x80, true); // writes the MSB of the jmp address
+        write(0xFFF9, 0x00, true); // LSB
+        write(0xFFFA, 0x01, true); //
+        write(0xFFFB, 0x00, true); //
+        write(0xFFFC, 0x01, true); // writes the LSB of the IRQ interrupt: JMP
+        write(0xFFFD, 0x00, true); // writes the address of the SWI interrupt JMP to 0x8000
+        write(0xFFFE, 0x00, true); // writes the LSB of the Reset interrupt: JMP
+        write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
     }
 
     //reads one byte
