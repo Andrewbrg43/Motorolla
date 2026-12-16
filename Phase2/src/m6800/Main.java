@@ -64,7 +64,7 @@ public class Main {
         switch (command) {
             case "gui":
                 Computer c = new Computer();
-                break;
+                //break;
             case "help":
             case "h":
                 printHelp();
@@ -388,6 +388,7 @@ public class Main {
         System.out.println("  clearrom            remove all ROM contents");
         System.out.println("  ioport              map an output port at $8000");
         System.out.println("  help                take a wild guess");
+        System.out.println("  GUI                 opens the graphical interface");
         System.out.println("  quit                exit");
 
     }
