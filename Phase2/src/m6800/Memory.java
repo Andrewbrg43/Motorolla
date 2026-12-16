@@ -83,7 +83,7 @@ public class Memory {
         int high = read(address);
         int low = read(address + 1);
         int val = ((high << 8) | low);
-        return (high << 8) | low;
+        return (high << 8) & low;
     }
 
     // ------------------------------------------------------------------
