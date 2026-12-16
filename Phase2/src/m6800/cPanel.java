@@ -7,10 +7,12 @@ public class cPanel extends JPanel{
     JButton b;
     JLabel jl;
     String s = "!bit";
+    Boolean pressed = false;
 
     //public cPanel(){}
 
     public cPanel(int x, int y, int w, int h, Color c, Color led, String label){
+
         this.setLayout(null);
         this.setBackground(c);
         this.setBounds(x, y, w, h);
@@ -19,7 +21,7 @@ public class cPanel extends JPanel{
         this.add(jl);
         //this.add(new JLabel(label));
         l = led;
-        addButton();
+        //addButton();
         this.setVisible(true);
     }
     @Override
@@ -40,15 +42,17 @@ public class cPanel extends JPanel{
     public void setColor(Color c){
         this.setColor(c);
     }
+    /*
     public void addButton(){
         JButton b = new JButton(s);
         b.setBounds(25, 300, 100, 50);
         b.setVisible(true);
-
         b.addActionListener(e->{
 
         });
         this.add(b);
     }
+
+     */
 
 }

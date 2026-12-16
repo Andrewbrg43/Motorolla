@@ -42,6 +42,14 @@ public class IOModule {
         });
         f.add(plugin).setBounds(50,450,150,50);
 
+        JButton invert = new JButton("Invert!");
+        invert.setBounds(450, 450, 150, 50);
+        invert.setVisible(true);
+        invert.addActionListener(e->{
+
+        });
+        f.add(invert);
+
         //cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
         f.add(c);
 
@@ -106,9 +114,7 @@ public class IOModule {
         }
 
     }
-    private void inverter(cPanel p){
 
-    }
 
 }
 
