@@ -69,6 +69,7 @@ public class IOModule {
         CPU.memory.write(0x8002, 0x9000); // output address for CPU write address
         CPU.memory.write(0x8003, 0x3b); //RTI
         Computer.cpu.requestIRQ();
+        Computer.cpu.checkInterrupts();
 
         readCCR();
         setLEDs();
