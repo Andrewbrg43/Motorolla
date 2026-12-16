@@ -37,7 +37,7 @@ public class Memory {
         write(0xFFFB, 0x00, true); // SWI LSB
         write(0xFFFC, 0x01, true); // NMI
         write(0xFFFD, 0x00, true); // NMI
-        write(0xFFFE, 0x01, true); // writes the LSB of the Reset interrupt: JMP
+        write(0xFFFE, 0xF1, true); // writes the LSB of the Reset interrupt: JMP
         write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
     }
 
@@ -90,7 +90,7 @@ public class Memory {
         int high = read(address);
         int low = read(address + 1);
         int val = ((high << 8) & low);
-        return ((high << 8) & low);
+        return ((high << 8) | low);
     }
 
     // ------------------------------------------------------------------

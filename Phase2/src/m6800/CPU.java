@@ -11,9 +11,9 @@ public class CPU {
 
     // interrupt vector addresses
     private static final int VECTOR_IRQ   = 0xFFF8; // 65528
-    private static final int VECTOR_SWI   = 0xFFFA;
-    private static final int VECTOR_NMI   = 0xFFFC;
-    private static final int VECTOR_RESET = 0xFFFE;
+    private static final int VECTOR_SWI   = 0xFFFA; //65530
+    private static final int VECTOR_NMI   = 0xFFFC; //65532
+    private static final int VECTOR_RESET = 0xFFFE; //65534
 
     public static Memory memory;
 
