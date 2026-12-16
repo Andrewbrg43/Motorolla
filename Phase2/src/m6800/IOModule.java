@@ -69,13 +69,13 @@ public class IOModule {
         Computer.memory.write(0x8002, 0x9000); // output address for CPU write address
         Computer.memory.write(0x8003, 0x3b); //RTI
         Computer.cpu.requestIRQ();
-        Main.cpu.setHalted();
+        Computer.cpu.setHalted();
         return false;
     }
 
     private void readCCR(){
         int memReg = 0;
-        memReg = memory.read(0x9000);
+        memReg = Computer.memory.read(0x9000);
         for (int i=0; i<8; i++){ //sets the register value in hex to a boolean[8] array
             bits[i] = ((memReg >>> i) & 1) == 1;
         }
