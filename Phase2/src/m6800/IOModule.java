@@ -12,6 +12,7 @@ public class IOModule {
     boolean zero = false;
     boolean overflow = false;
     boolean carryfull = false;
+    boolean[] bits = new boolean[8];
 
     public IOModule(){
         JFrame f = new JFrame("Peripheral Board");
@@ -53,13 +54,34 @@ public class IOModule {
     private boolean connect(){
 
         //Main.cpu.executeMisc(0x07);
-        Main.memory.write(0x8000, 0x07);
-        Main.memory.write(0x8001, 0x97);
-        Main.memory.write(0x8002, 0x9000);
-        Main.memory.write(0x8003, 0x3b);
+        Main.memory.write(0x8000, 0x07); //TPA
+        Main.memory.write(0x8001, 0x97); //STAA
+        Main.memory.write(0x8002, 0x9000); // output address for CPU write address
+        Main.memory.write(0x8003, 0x3b); //RTI
         Main.cpu.requestIRQ();
-        Main.cpu.set
+        Main.cpu.setHalted();
+        return false;
     }
+
+    private void readCCR(){
+        int memReg = 0;
+        memReg = Main.memory.read(0x9000);
+        for (int i=0; i<8; i++){ //sets the register value in hex to a boolean[8] array
+            bits[i] = ((memReg >>> i) & 1) == 1;
+        }
+    }
+    private void setLEDs(){
+        for (int i=0; i<8; i++){
+            switch (i){
+                //case 0: writeLed(, bits[i]);
+
+                }
+            }
+        }
+    }
+    private void writeLed(cPanel p, boolean value){
+
 
 
 }
+
