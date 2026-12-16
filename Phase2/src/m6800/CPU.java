@@ -15,7 +15,7 @@ public class CPU {
     private static final int VECTOR_NMI   = 0xFFFC;
     private static final int VECTOR_RESET = 0xFFFE;
 
-    public final Memory memory;
+    public static Memory memory;
 
     // visible registers
     private int a;       // accumulator A, always kept in 0 to 255
