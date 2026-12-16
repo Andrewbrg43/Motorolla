@@ -38,6 +38,7 @@ public class IOModule {
 
         JButton plugin = new JButton("Connect");
         plugin.addActionListener(e ->{
+            Computer.cpu.step();
             connect();
         });
         f.add(plugin).setBounds(50,450,150,50);
@@ -71,7 +72,7 @@ public class IOModule {
 
     private void connect(){
 
-        Computer.cpu.step();
+
         CPU.memory.write(0x8000, 0x07, true); //TPA
         CPU.memory.write(0x8001, 0x7F, true); //clear 0x9000
         CPU.memory.write(0x8002, 0x90, true);
