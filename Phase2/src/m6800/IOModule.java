@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.Panel;
 
+import static m6800.Main.cpu;
 import static m6800.Main.memory;
 
 
@@ -44,10 +45,10 @@ public class IOModule {
         f.add(plugin).setBounds(50,450,150,50);
 
         JButton invert = new JButton("Invert!");
-        invert.setBounds(450, 450, 150, 50);
+        invert.setBounds(425, 450, 150, 50);
         invert.setVisible(true);
         invert.addActionListener(e->{
-
+            invert();
         });
         f.add(invert);
 
@@ -95,7 +96,7 @@ public class IOModule {
         int memReg = 0;
         memReg = Computer.memory.read(0x9000);
         for (int i=0; i<8; i++){ //sets the register value in hex to a boolean[8] array
-            bits[i] = ((memReg >>> i) & 1) == 1;
+            bits[i] = ((memReg >>> i) & 1) == 1; //every bit should be represented as binary
         }
     }
     private void setLEDs(){
@@ -118,6 +119,12 @@ public class IOModule {
         }
 
     }
+    private void invert(){
+        int CCR = memory.read(0x9000);
+        int notCCR = CCR ^ 0xFF;
+        cpu.setCCR(notCCR);
+        }
+
 
 
 }
