@@ -71,16 +71,19 @@ public class IOModule {
 
     private void connect(){
 
-        //Main.cpu.executeMisc(0x07);
+        Computer.cpu.step();
         CPU.memory.write(0x8000, 0x07, true); //TPA
-        CPU.memory.write(0x8001, 0xB7, true); //STAA extended
-        CPU.memory.write(0x8002, 0x90, true); // output address for cpu write address MSB
-        CPU.memory.write(0x8003, 0x00, true); // output address for CPU write address LSB
-        CPU.memory.write(0x8004, 0x3b, true); //RTI
+        CPU.memory.write(0x8001, 0x7F, true); //clear 0x9000
+        CPU.memory.write(0x8002, 0x90, true);
+        CPU.memory.write(0x8003, 0x00, true);
+        CPU.memory.write(0x8004, 0xB7, true); //STAA extended
+        CPU.memory.write(0x8005, 0x90, true); // output address for cpu write address MSB
+        CPU.memory.write(0x8006, 0x00, true); // output address for CPU write address LSB
+        CPU.memory.write(0x8007, 0x3b, true); //RTI
 
         Computer.cpu.requestIRQ();
         Computer.cpu.checkInterrupts();
-        Computer.cpu.step();
+        //Computer.cpu.step();
         readCCR();
         setLEDs();
         //Computer.cpu.setHalted();
