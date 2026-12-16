@@ -21,6 +21,7 @@ public class MonitorRom {
         "S11EF2C05A5A26F3393F065B4F666D7D077F6F777C395E7971767938383F00E3",
         "S106FCBC7EF2626F",
         "S106FE3A7EF25AF7",
-        "S10BFFF8F21BF243F244F10094"
+        //"S10BFFF8F21BF243F244F10094" //Values for reset vectors were not correct? Added a new line below to point vectors to 0x8000, or 0x0100
+            "S10BFFF88000F1000100F10006"
     };
 }

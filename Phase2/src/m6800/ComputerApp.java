@@ -32,7 +32,7 @@ public class ComputerApp {
     private static final int DEFAULT_SPEED_K = 200;
     private static final int MAX_PER_TICK = 100000;
 
-    private final Computer computer = new Computer();
+    public final Computer computer = new Computer();
 
     private DisplayPanel displayPanel;
     private JTextArea terminalArea;
@@ -131,6 +131,12 @@ public class ComputerApp {
             status("Built in monitor ROM restored and the CPU reset.");
         });
         loading.add(restoreRom);
+        JButton peripheral = new JButton("Plug in Peripheral");
+        peripheral.addActionListener(e -> {
+            IOModule mod = new IOModule();
+
+        });
+        loading.add(peripheral);
 
         //running
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 3));

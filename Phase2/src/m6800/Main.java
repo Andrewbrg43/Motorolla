@@ -14,8 +14,8 @@ public class Main {
     //stopping it if it gets in a loop so it doesn't heat my PC up again
     private static final int MAX_RUN_STEPS = 1000000;
 
-    private static Memory memory;
-    private static CPU cpu;
+    public static Memory memory;
+    public static CPU cpu;
 
     public static void main(String[] args) {
         memory = new Memory();
@@ -62,6 +62,9 @@ public class Main {
     //does a command, returns false if user quits, true otherwise
     private static boolean runCommand(String command, String rest) {
         switch (command) {
+            case "gui":
+                System.out.println("Booting up GUI");
+                break;
             case "help":
             case "h":
                 printHelp();
@@ -290,6 +293,10 @@ public class Main {
             System.out.println(String.format("Wrote $%02X to $%04X.", value & 0xFF, address));
         }
     }
+    private static void doComputer(){
+        ComputerApp c = new ComputerApp();
+    }
+
 
 
 
@@ -385,6 +392,7 @@ public class Main {
         System.out.println("  clearrom            remove all ROM contents");
         System.out.println("  ioport              map an output port at $8000");
         System.out.println("  help                take a wild guess");
+        System.out.println("  GUI                 opens the graphical interface");
         System.out.println("  quit                exit");
 
     }

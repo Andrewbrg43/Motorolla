@@ -10,12 +10,12 @@ public class CPU {
     private static final int EXT = 3;  // extended
 
     // interrupt vector addresses
-    private static final int VECTOR_IRQ   = 0xFFF8;
-    private static final int VECTOR_SWI   = 0xFFFA;
-    private static final int VECTOR_NMI   = 0xFFFC;
-    private static final int VECTOR_RESET = 0xFFFE;
+    private static final int VECTOR_IRQ   = 0xFFF8; // 65528
+    private static final int VECTOR_SWI   = 0xFFFA; //65530
+    private static final int VECTOR_NMI   = 0xFFFC; //65532
+    private static final int VECTOR_RESET = 0xFFFE; //65534
 
-    private final Memory memory;
+    public static Memory memory;
 
     // visible registers
     private int a;       // accumulator A, always kept in 0 to 255
@@ -110,7 +110,7 @@ public class CPU {
     }
 
     //looks for interrupt and starts it if allowed, follows rules for nmi and irq, returns true if interrupt was don
-    private boolean checkInterrupts() {
+    public boolean checkInterrupts() {
         if (nmiPending) {
             nmiPending = false;
             takeInterrupt(VECTOR_NMI);
@@ -754,6 +754,9 @@ public class CPU {
 
     //true if stopped
     public boolean isHalted() { return halted; }
+    public void setHalted(){
+        halted = true;
+    }
 
     //saying why it stopped
     public String getHaltReason() { return haltReason; }

@@ -5,6 +5,7 @@ public class Memory {
 
     //total number of addresses
     public static final int SIZE = 0x10000;
+    int keyVal = 0;
 
 
     //dummy value to return
@@ -31,9 +32,22 @@ public class Memory {
     //creates memory with default map
     public Memory() {
         mapRam(0x0000, DEFAULT_RAM_END);
+        /*
+        write(0xFFF8, 0x80, true); // writes the MSB of the jmp address
+        write(0xFFF9, 0x00, true); // LSB
+        write(0xFFFA, 0xF1, true); // SWI MSB
+        write(0xFFFB, 0x00, true); // SWI LSB
+        write(0xFFFC, 0x01, true); // NMI
+        write(0xFFFD, 0x00, true); // NMI
+        write(0xFFFE, 0xF1, true); // writes the LSB of the Reset interrupt: JMP
+        write(0xFFFF, 0x00, true); // writes the address of the SWI interrupt JMP to 0x0000
+
+       */
+
     }
 
     //reads one byte
+    /*
     public int read(int address) {
         address = address & 0xFFFF;
         switch (kind[address]) {
@@ -47,8 +61,15 @@ public class Memory {
         }
     }
 
+     */
+    public int read(int address) {
+        address = address & 0xFFFF;
+        return data[address];
+    }
+
 
     //writes one byte
+    /*
     public void write(int address, int value) {
         address = address & 0xFFFF;
         value = value & 0xFF;
@@ -60,9 +81,20 @@ public class Memory {
                 devices[address].write(address, value);
                 break;
             default:
-
                 break;
         }
+    }
+     */
+    public void write(int address, int value) {
+        address = address & 0xFFFF;
+        value = value & 0xFF;
+        data[address] = value;
+        keyVal = this.data[0xFFF8];
+    }
+    public void write(int address, int value, boolean t){
+        address = address & 0xFFFF;
+        value = value & 0xFF;
+        data[address] = value;
     }
 
 
@@ -70,7 +102,8 @@ public class Memory {
     public int read16(int address) {
         int high = read(address);
         int low = read(address + 1);
-        return (high << 8) | low;
+        int val = ((high << 8) & low);
+        return ((high << 8) | low);
     }
 
     // ------------------------------------------------------------------
@@ -159,4 +192,5 @@ public class Memory {
         }
         return read(address);
     }
+
 }

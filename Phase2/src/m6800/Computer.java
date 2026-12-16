@@ -10,8 +10,9 @@ package m6800;
 //    $F000-$FFFF  monitor ROM (vectors at $FFF8-$FFFF)
 public final class Computer {
 
-    public final Memory memory;
-    public final CPU cpu;
+    //public final Memory memory;
+    public static Memory memory;
+    public static CPU cpu;
     public final SegmentDisplay display;
     public final HexKeypad keypad;
     public final AsciiKeyboard keyboard;
