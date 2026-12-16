@@ -41,6 +41,7 @@ public class IOModule {
         plugin.addActionListener(e ->{
             Computer.cpu.step();
             connect();
+            f.repaint();
         });
         f.add(plugin).setBounds(50,450,150,50);
 
@@ -49,8 +50,10 @@ public class IOModule {
         invert.setVisible(true);
         invert.addActionListener(e->{
             invert();
+            f.repaint();
         });
         f.add(invert);
+
 
         //cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
         f.add(c);
@@ -88,7 +91,7 @@ public class IOModule {
         //Computer.cpu.step();
         readCCR();
         setLEDs();
-        //Computer.cpu.setHalted();
+
 
     }
 
@@ -119,11 +122,28 @@ public class IOModule {
         }
 
     }
+    /*
     private void invert(){
-        int CCR = memory.read(0x9000);
+        int CCR = CPU.memory.read(0x9000);
         int notCCR = CCR ^ 0xFF;
         cpu.setCCR(notCCR);
+        readCCR();
+        setLEDs();
         }
+
+     */
+    private void invert(){
+        for (int k=0; k<6; k++){
+            switch (k){
+                case 0: writeLed(c, !bits[k]);
+                case 1: writeLed(v, !bits[k]);
+                case 2: writeLed(z, !bits[k]);
+                case 3: writeLed(n, !bits[k]);
+                case 4: writeLed(i, !bits[k]);
+                case 5: writeLed(h, !bits[k]);
+            }
+        }
+    }
 
 
 
