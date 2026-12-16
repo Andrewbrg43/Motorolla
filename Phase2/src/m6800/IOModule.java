@@ -13,6 +13,13 @@ public class IOModule {
     boolean overflow = false;
     boolean carryfull = false;
     boolean[] bits = new boolean[8];
+    cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
+    cPanel i = new cPanel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
+    cPanel n = new cPanel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
+    cPanel z = new cPanel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
+    cPanel v = new cPanel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
+    cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
+
 
     public IOModule(){
         JFrame f = new JFrame("Peripheral Board");
@@ -22,32 +29,32 @@ public class IOModule {
 
         JButton close = new JButton("Close");
         close.addActionListener(e ->{
-                    f.dispose();
-                });
+            f.dispose();
+        });
         f.add(close).setBounds(800,450,150,50);
 
         JButton plugin = new JButton("Connect");
         plugin.addActionListener(e ->{
-                    f.dispose();
-                });
+            f.dispose();
+        });
         f.add(plugin).setBounds(50,450,150,50);
 
-        cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
+        //cPanel c = new cPanel(50, 50, 150, 400, Color.LIGHT_GRAY, Color.BLACK, "Half Carry");
         f.add(c);
 
-        cPanel i = new cPanel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
+        //cPanel i = new cPanel(200, 50, 150, 400, Color.GRAY, Color.black, "Interrupt");
         f.add(i);
 
-        cPanel n = new cPanel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
+        //cPanel n = new cPanel(350, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Negative");
         f.add(n);
 
-        cPanel z = new cPanel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
+        //cPanel z = new cPanel(500, 50, 150, 400, Color.GRAY, Color.BLACK, "Zero");
         f.add(z);
 
-        cPanel v = new cPanel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
+        //cPanel v = new cPanel(650, 50, 150, 400, Color.LIGHT_GRAY, Color.black, "Overflow");
         f.add(v);
 
-        cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
+        //cPanel h = new cPanel(800, 50, 150, 400, Color.GRAY, Color.black, "Half Carry");
         f.add(h);
     }
 
@@ -71,17 +78,25 @@ public class IOModule {
         }
     }
     private void setLEDs(){
-        for (int i=0; i<8; i++){
-            switch (i){
-                //case 0: writeLed(, bits[i]);
-
-                }
+        for (int k=0; k<8; k++){
+            switch (k){
+                case 0: writeLed(c, bits[k]);
+                case 1: writeLed(v, bits[k]);
+                case 2: writeLed(z, bits[k]);
+                case 3: writeLed(n, bits[k]);
+                case 4: writeLed(i, bits[k]);
+                case 5: writeLed(h, bits[k]);
             }
         }
     }
     private void writeLed(cPanel p, boolean value){
+        if(value == true){
+            p.l = Color.RED;
+        } else {
+            p.l = Color.BLACK;
+        }
 
-
+    }
 
 }
 
