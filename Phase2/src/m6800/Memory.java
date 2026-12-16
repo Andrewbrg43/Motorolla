@@ -71,6 +71,11 @@ public class Memory {
                 break;
         }
     }
+    public void write(int address, int value, boolean t){
+        address = address & 0xFFFF;
+        value = value & 0xFF;
+        data[address] = value;
+    }
 
 
     //reads 16 bit value
