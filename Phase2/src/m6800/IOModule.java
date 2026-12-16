@@ -61,7 +61,7 @@ public class IOModule {
         f.add(h);
     }
 
-    private boolean connect(){
+    private void connect(){
 
         //Main.cpu.executeMisc(0x07);
         Computer.memory.write(0x8000, 0x07); //TPA
@@ -70,7 +70,8 @@ public class IOModule {
         Computer.memory.write(0x8003, 0x3b); //RTI
         Computer.cpu.requestIRQ();
         Computer.cpu.setHalted();
-        return false;
+        readCCR();
+        setLEDs();
     }
 
     private void readCCR(){
