@@ -68,7 +68,6 @@ public class Memory {
                 devices[address].write(address, value);
                 break;
             default:
-
                 break;
         }
     }
