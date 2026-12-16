@@ -1,347 +1,203 @@
+Instructions
+
 Andrew Brgan, Bryson Sulkowski, Christian Cortina
 
+THE WINDOW
 
-The register display shows A, B, X, SP, PC and CCR. The CCR bits are shown as 1 1 H I N Z V C. H is half carry, I is the interrupt mask, N is negative, Z is zero, V is overflow and C is carry. The I bit is 1 after a reset, so CCR starts at $D0.
+Top row:
+Load program (.s19) into RAM      choose an S19 file, it is loaded into RAM
+drop down list                    load one of the built in example programs into RAM
+Load ROM (.s19)                   replace the monitor with a different ROM, then reset the CPU
+Restore monitor ROM               put the built in monitor back and reset
 
+Second row:
+Pause / Run     stop or start the CPU
+Step            run exactly one instruction (pauses first)
+Clear RAM       set all RAM to 00 and reset the CPU 
+Slider          how many instructions run per second 
 
-COMMANDS
+Display         the six digits
+Hex keypad      keys 0 to F, click them with the mouse. RESET restarts the CPU
+Terminal        text the CPU sends to the terminal. Clear terminal empties it
+ASCII keyboard  click in the box and type, each key you type is sent to the CPU
+CPU box         state (RUNNING, PAUSED, WAITING, HALTED), A, B, X, SP, PC, the condition codes
+Memory box      type an address in hex and press Show to see 96 bytes. IO addresses show as --.
+                The Poke row writes one byte, ROM ignores it
+Bottom line     messages, for example what was just loaded
 
-  loadram             load an S19 file into RAM 
-  loadrom             load an S19 file as ROM (then resets the CPU)
-  reset               reset the CPU (PC = reset vector at $FFFE/$FFFF)
-  step [n]            run 1 instruction
-  run                 run until WAI, an illegal opcode, or 1,000,000 steps
-  regs                show A, B, X, SP, PC and the condition codes
-  mem <addr> [len]    hex dump of memory (default length $40)
-  map                 show which address ranges are RAM / ROM / IO
-  poke <addr> <val>   write one byte like the CPU would
-  setpc <addr>        set the program counter by hand
-  irq / nmi           request an interrupt
-  clearram            set all RAM to 0
-  clearrom            remove all ROM contents
-  ioport              map an output port at $8000
-  help                shows this text
-  quit                exit
+Loading a program does not run it. Programs are started from the keypad, the bottom line says how.
 
-$0000 - $7FFF is RAM. $8000 - $FFFF is unmapped until a something is put there. The vectors are at $FFF8 (IRQ), $FFFA (SWI), $FFFC (NMI) and $FFFE (RESET). Each address holds one byte (two hex digits), so mem shows one pair per address.
 
-loadram and rom might take a second, just watch the toolbar until it shows up
+THE MONITOR
 
+Keys 0 to F are hex digits. other keys are functions
+A = AUTO      run the program at $0100
+B = BACK      previous address
+C = CHANGE    change the byte at the shown address
+D = DO        run the program at the shown address
+E = EXAM      look at memory
+F = FORWARD   next address
 
-you should probably do a reset after each test as you will change flags and content of memory, etc
 
-either restart the program or do this
-clearrom
-clearram
-reset
+TESTS TO PROVE ITS WORKING
 
-the order does matter
 
+TEST 1 - examine, change and step through memory
 
-TEST 1: load file
+Click E
+Expected: 000000
 
-loadram (select 6800b1.s19)
-Expected: Loaded 16 bytes as RAM, and PC set to $0000.
+Click 0, 2, 0, 0
 
-run
-Expected: Ran 4 instruction(s). The CPU is in WAI. A = $04, SP = $FFF9, PC = $0009.
+Click C, then 4, 2
+Expected: 020042 (the byte at $0200 is now 42)
 
-mem b0 4
-Expected: 00B0: FF 04 FF FF
+Click F
+Expected: 020100 (address $0201, byte 00)
 
-mem a0 3
-Expected: 00A0: 04 03 05
+Click C, then A, B
+Expected: 0201AB (the byte at $0201 is now AB)
 
-SP is $FFF9 because SP was never set, so the 7 bytes WAI pushes wrap down from 0.
+Click B
+Expected: 020042 ($0200 actually got changes and going back reflects this)
 
+In the Memory box type 0200 and click Show.
+Expected: your changes stuck
 
-TEST 2: stepping
 
-loadram (select 6800b1.s19)
-Expected: Loaded 16 bytes as RAM, and PC set to $0000.
+TEST 2 - ROM is read only
 
-step
-Expected: Executing opcode $86 at $0000. A = $04, PC = $0002.
+Click RESET, then E, F, 0, 0, 0
+Expected: F0007E (address $F000, the first byte of the jump table is 7E).
 
-step
-Expected: Executing opcode $20 at $0002. PC = $0006
+Click C, then 0, 0
+Expected: still F0007E, ROM cannot be changed.
 
-step
-Expected: Executing opcode $97 at $0006. PC = $0008.
 
-step
-Expected: Executing opcode $3E at $0008. SP = $FFF9, PC = $0009.
+TEST 3 - Sum N (iterative)
 
-step
-Expected: CPU is in WAI (waiting for interrupt). Nothing more runs.
+Choose Sum N (iterative)
 
-you could also do step 3, instead of doing that 3 times
+Click A
+Expected: the display shows n- 
 
+Click 3 (how many values)
+Expected: the number 3 appears for a moment on the right, then the display changes to 1- 00 
 
-TEST 3: condition codes
+Click 1, 0 (first value 10)
+Expected: the right hand digits show 01 and then 10, then after a short pause the display changes to 2- 00.
 
-poke 0 86
-Expected: Wrote $86 to $0000.
+Click 2, 0 (second value 20)
+Expected: right hand digits 02 then 20, then 3- 00.
 
-poke 1 80
-Expected: Wrote $80 to $0001.
+Click F, F (third value FF)
+Expected: right hand digits 0F then FF, then the result.
+The result is S-012F (S not a 5, a dash, then 012F). Because: 10 + 20 + FF = 12F 
 
-setpc 0
-Expected: PC set.
+Click any key
+Expected: back to HELLO.
 
-step
-Expected: Executing opcode $86 at $0000. A = $80, CCR = $D8 (bits 1 1 0 1 1 0 0 0). The result is negative so N = 1.
 
-RESET FROM SCRATCH HERE
+TEST 4 - Sum N (recursive)
 
-poke 0 86
-Expected: Wrote $86 to $0000.
+Choose Sum N (recursive)
+Enter the same values as previous test (3, then 10, 20, FF).
 
-poke 1 00
-Expected: Wrote $00 to $0001.
+you cant really see the process, so you kinda have to go through the code to check that this was done recursively
 
-setpc 0
-Expected: PC set.
+essentially this one adds the numbers with a subroutine that calls itself, each call pushes its value on the stack, calls itself for the rest of the list, then pulls its value back and adds it. 
 
-step
-Expected: A = $00, CCR = $D4 (bits 1 1 0 1 0 1 0 0). The result is zero so Z = 1.
+TEST 5 - oscillating counter
 
-RESET FROM SCRATCH HERE
+Choose oscillating counter
 
-poke 0 0D
-Expected: Wrote $0D to $0000.
+Expected: the left of the display shows UP and the right hand digits count 00, 01, 02, up to 20.
+At 20 the left changes to dn and it counts back down 1F, 1E, to 00. Then it shows UP again and counts up again.
 
-poke 1 0B
-Expected: Wrote $0B to $0001.
 
-poke 2 0E
-Expected: Wrote $0E to $0002.
 
-setpc 0
-Expected: PC set.
+TEST 6 - clock
 
-step 3
-Expected: CCR = $C3 (bits 1 1 0 0 0 0 1 1). SEC set C, SEV set V, CLI cleared I.
+Choose Clock (HH.MM.SS), click Load example, then click A.
 
+To see it rollover without editing the speed, the clock keeps hours, minutes and seconds as decimal digits at $0200, $0201 and $0202. While the clock is running use the Poke row of the Memory box:
+Poke 0200 = 23 
+Poke 0201 = 59 
+Poke 0202 = 00 
+Expected: the display jumps to 23.59.00 then counts up till rolling over
 
-TEST 4: look at and change RAM
 
-poke 30 AB
-Expected: Wrote $AB to $0030.
+TEST 7 - ASCII keyboard and terminal
 
-mem 30 2
-Expected: 0030: AB 00
+Choose Keyboard echo (peripheral check)
+Click once in the ASCII keyboard box. 
+Type whatever you want
+Expected: the same text appears in the terminal as you type. "Last key sent" shows each key and its code. Enter starts a new line and Backspace deletes.
 
-poke 31 CD
-Expected: Wrote $CD to $0031.
+This is only a check that the keyboard and terminal are wired up. It is not the peripheral demonstration.
 
-mem 30 4
-Expected: 0030: AB CD 00 00
 
-mem 0 20
-Expected: two rows of 16 bytes, all being 00
+TEST 8 - Demo 1: key code viewer 
 
+This demo shows the input and the output working through an interrupt. The main program does nothing but wait, it never reads the keyboard itself. Each key press interrupts the CPU and the interrupt routine prints the character and its ASCII code in hex.
 
-TEST 5: ROM and RAM together
+Choose key code viewer (keyboard interrupt)Expected: the terminal is cleared.
+Click in the keyboard box and type a
+Expected: the terminal shows   a = 61
 
-loadrom (select sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and CPU reset after ROM load. PC = $F000 (from the reset vector).
+Type A (Shift+a)
+Expected: a new line   A = 41  
 
-map
-Expected:
-$0000 - $7FFF  RAM
-$8000 - $EFFF  unmapped (reads return $00)
-$F000 - $F003  ROM
-$F004 - $FFF7  unmapped (reads return $00)
-$FFF8 - $FFFF  ROM
+Type z, then 7, then ~
+Expected: z = 7A   then   7 = 37   then   ~ = 7E
 
-loadram (select sample_ram.s19)
-Expected: Loaded 11 bytes as RAM, and PC set to $0000.
+Press Enter, then Tab, then the space bar
+Expected: . = 0D   then   . = 09   then (a space)  = 20   
 
-reset
-Expected: CPU reset. PC = $F000 (the reset vector in the ROM points there).
 
-step 4
-Expected: opcodes $7E at $F000, $86 at $0000, $C6 at $0002, $1B at $0004.
-A = $0A, B = $0A, PC = $0005.
+TEST 9 - Demo 2: counter interrupt
 
-reset
-Expected: CPU reset. PC = $F000, A = $00, B = $00.
+This demo shows the main program running and displaying, an interrupt taking over, and then the main program resuming.
+Choose counter interrupted by the keyboard
 
-run
-Expected: Ran 35 instruction(s). The CPU is in WAI. A = $37, SP = $FFF9, PC = $000B.
+Expected: the two right hand digits of the display count up in hex, 00, 01, 02 ... about five times a second. The terminal is empty.
 
-mem 20 1
-Expected: 0020: 37 (55 in hex)
+Click in the keyboard box and type something
+Expected, the counter freezes, the left of the display shows Int, and x appears on the terminal. This is the interrupt routine running instead of the main program.
 
+The program stores the address of its interrupt routine. When a key is typed the keyboard raises IRQ, the monitor's interrupt routine saves the character and calls hook, hook shows Int, prints the character, waits and returns. The CPU then restores the registers and the main loop continues exactly where it was.
 
-TEST 6: ROM cannot be overwritten
 
-loadrom (select sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and PC = $F000.
+TEST 10 - the interrupts share the one IRQ line
 
-mem FFF8 8
-Expected: FFF8: F0 03 F0 03 F0 03 F0 00
+Choose the echo program again
 
-poke FFF8 99
-Expected: Nothing changed: $FFF8 is not writable (ROM).
+Click Pause, then click a keypad key and type a letter in the keyboard box, then click Run.
 
-mem FFF8 8
-Expected: still FFF8: F0 03 F0 03 F0 03 F0 00
+Expected: the letter appears in the terminal. Both devices raised the same IRQ line, the monitor's interrupt routine checked the keypad status and then the keyboard status and handled each one that had a key waiting. The echo program ignores the keypad, so the 5 just sits waiting: type 00E0 in the memory box and click Show to see $E0 = FF and $E1 = 05.
 
-RESET FROM SCRATCH HERE
 
-loadram (select sample_rom.s19)
-Expected: Loaded 0 bytes as RAM, then a warning that 12 bytes could not be stored (first one at $F000) because that address is not RAM.
+TEST 11 - loading your own files
 
+Load program (.s19) into RAM: choose a file 
+Expected: the bottom line says how many bytes were loaded, then click A to run it.
 
-TEST 7: unmapped addresses return a dummy value
+Load ROM (.s19): choose a ROM file, 
+Expected: the CPU resets and boots into it. Restore monitor ROM brings the built in monitor back.
 
-mem 9000 4
-Expected: 9000: 00 00 00 00
 
-poke 9000 55
-Expected: Nothing changed: $9000 is not writable (unmapped).
+THE HARDWARE (memory map)
 
-mem 9000 4
-Expected: still 9000: 00 00 00 00
+$0000-$7FFF   RAM
+$C000         keypad data    	 read gives the key 0-F and clears the flag. Writes are ignored.
+$C001         keypad status 	 bit 7 = a key is waiting
+$C010         keyboard data 	 read gives the ASCII code and clears the flag. Writes are ignored.
+$C011         keyboard status	 bit 7 = a character is waiting
+$C020         terminal data  	 write a character. $0D or $0A = new line, $08 = backspace, $0C = clear. Reads give $FF.
+$C110-$C115   the six display digits, 	left to right. Write only (reads give $FF).
+$F000-$FFFF   monitor ROM. Vectors: 	$FFF8 IRQ, $FFFA SWI, $FFFC NMI, $FFFE RESET.
+Everything else is unmapped: reads 	give $00, writes are ignored.
 
-
-TEST 8: clearing memory
-
-loadrom (select sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and PC = $F000.
-
-poke 30 AB
-Expected: Wrote $AB to $0030.
-
-clearram
-Expected: All RAM set to $00.
-
-mem 30 2
-Expected: 0030: 00 00
-
-clearrom
-Expected: ROM removed.
-
-map
-Expected: $0000 - $7FFF RAM, then $8000 - $FFFF unmapped (reads return $00).
-
-
-TEST 9: IO port
-
-ioport
-Expected: Demo output port mapped at $8000. Try: poke 8000 41
-
-map
-Expected: the map now includes $8000 - $8000 IO.
-
-poke 8000 41
-Expected: [DemoPort $8000] CPU wrote $41, then Wrote $41 to $8000.
-
-mem 8000 2
-Expected: 8000: IO 00 
-
-program has to be quit out of here cause you cant remove IO device after you do it
-
-TEST 10: interrupts
-
-loadrom (select sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and PC = $F000.
-
-poke 0 8E
-Expected: Wrote $8E to $0000.
-
-poke 1 01
-Expected: Wrote $01 to $0001.
-
-poke 2 FF
-Expected: Wrote $FF to $0002.
-
-poke 3 0E
-Expected: Wrote $0E to $0003.
-
-poke 4 20
-Expected: Wrote $20 to $0004.
-
-poke 5 FE
-Expected: Wrote $FE to $0005.
-
-setpc 0
-Expected: PC set.
-
-step 3
-Expected: SP = $01FF, PC = $0004, CCR = $C0
-
-irq
-Expected: IRQ requested.
-
-step
-Expected: SP = $01F8, PC = $F003, CCR = $D0. The CPU pushed its registers, set I, and loaded PC from the IRQ vector. 
-Executing opcode $20 at $0004 is still printed, but the interrupt was taken instead of that instruction.
-
-step
-Expected: Executing opcode $3B at $F003. SP = $01FF, PC = $0004, CCR = $C0. RTI restored everything.
-
-RESET FROM SCRATCH HERE
-
-loadrom (select sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and PC = $F000.
-
-setpc 0
-Expected: PC set.
-
-nmi
-Expected: NMI requested (it is always taken).
-
-step
-Expected: PC = $F003, SP = $FFF9, CCR = $D0. 
-Instructions run since reset is 0 because the interrupt used up the step.
-
-
-TEST 11: illegal opcode and bad input
-
-poke 0 02
-Expected: Wrote $02 to $0000.
-
-setpc 0
-Expected: PC set.
-
-step
-Expected: Executing opcode $02 at $0000. PC = $0001.
-
-step
-Expected: CPU HALTED: Illegal opcode $02 at $0000
-
-loadram (incorrect file)
-Expected: Could not load file: (whatever reason it cant load)
-
-mem zzr
-Expected: Error: that is not a valid hex number.
-
-sgjsg
-Expected: Unknown command 'foo'. Type 'help'.
-
-
-TEST 12: running a program twice
-
-loadrom (choose sample_rom.s19)
-Expected: Loaded 12 bytes as ROM, and PC = $F000.
-
-loadram (choose sample_ram.s19)
-Expected: Loaded 11 bytes as RAM, and PC set to $0000.
-
-reset
-Expected: PC = $F000.
-
-run
-Expected: Ran 35 instruction(s). A = $37, SP = $FFF9, PC = $000B.
-
-reset
-Expected: PC = $F000.
-
-run
-Expected: Ran 3 instruction(s), then CPU HALTED: Illegal opcode $00 at $0001.
-
-To run it properly, load sample_ram.s19 again first.
+LOADING CUSTOM PROGRAMS
+if you make a custom program and load it, make sure it starts at $0100 for ease of use, do ORG $0100 at the top of the file
 

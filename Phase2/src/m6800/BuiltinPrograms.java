@@ -7,7 +7,10 @@ public class BuiltinPrograms {
         "Oscillating counter",
         "Keyboard echo (peripheral check)",
         "Sum N (iterative)",
-        "Sum N (recursive)"
+        "Sum N (recursive)",
+            //for some reason when i wrote this it had to be spaced forward? at least on my end?
+            "key code viewer (keyboard interrupt)",
+            "counter interrupted by the keyboard"
     };
 
     public static final String[][] S19 = {
@@ -44,6 +47,16 @@ public class BuiltinPrograms {
             "S123018036085A8DEF32BB0203B7020324037C0202397F0204BD01BCBDF00FB70204BD0183",
             "S12301A0BCBDF00FF60204585858581BB70204BD01BCCE4000BDF018B6020439CEC114DFCB",
             "S11101C0F0B60204BDF00939544000000000FE"
-        }
+        },
+            {
+                    "S1230100860CBDF015CE0112DFE496E027FC7F00E03996E227357F00E296E3B702008120AA",
+                    "S12301202402862EBDF0158620BDF015863DBDF0158620BDF015B6020044444444BD014CF8",
+                    "S11D0140B60200BD014C860DBDF01539840F8B30813923028B07BDF0153997"
+            },
+            {
+                    "S1230100BDF000860CBDF0157F0200CE012EDFE4CEC114DFF0B60200BDF009CE4E20BDF0D0",
+                    "S12301201896E027047F00E0397C020020E296E227277F00E28606B7C1108654B7C11186C6",
+                    "S11D014078B7C11296E3BDF015CEC350BDF0184FB7C110B7C111B7C112399B"
+            }
     };
 }
