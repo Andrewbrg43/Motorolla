@@ -42,6 +42,7 @@ public class Memory {
     }
 
     //reads one byte
+    /*
     public int read(int address) {
         address = address & 0xFFFF;
         switch (kind[address]) {
@@ -53,6 +54,12 @@ public class Memory {
             default: // UNMAPPED
                 return DUMMY_VALUE;
         }
+    }
+
+     */
+    public int read(int address) {
+        address = address & 0xFFFF;
+        return data[address];
     }
 
 
@@ -83,7 +90,7 @@ public class Memory {
         int high = read(address);
         int low = read(address + 1);
         int val = ((high << 8) | low);
-        return (high << 8) & low;
+        return ((high << 8) | low);
     }
 
     // ------------------------------------------------------------------
