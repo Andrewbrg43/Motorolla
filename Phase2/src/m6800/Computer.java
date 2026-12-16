@@ -12,7 +12,7 @@ public final class Computer {
 
     //public final Memory memory;
     public static Memory memory;
-    public final CPU cpu;
+    public static CPU cpu;
     public final SegmentDisplay display;
     public final HexKeypad keypad;
     public final AsciiKeyboard keyboard;
